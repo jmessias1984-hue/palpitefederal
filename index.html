@@ -3,41 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerador Recreativo Federal - Lógica XOR</title>
+    <title>Analisador Recreativo - Federal, RJ, ABAESE & Nacional</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <main class="container">
         <header>
-            <h1>Gerador Recreativo Federal</h1>
-            <p class="subtitle">Algoritmo determinístico baseado em operação Bitwise XOR (mod 10000)</p>
+            <h1>Analisador Recreativo Multi-Bancas</h1>
+            <p class="subtitle">Lógica Bitwise XOR & Soma Ponderada (Uso recreativo e educacional)</p>
         </header>
 
         <section class="card">
+            <div class="control-group">
+                <label for="loteriaSelect">Escolha a Loteria / Banca:</label>
+                <select id="loteriaSelect" class="select-banca">
+                    <option value="federal">Loteria Federal (Concursos 6120 / 6121)</option>
+                    <option value="rj">Rio de Janeiro - PTN / Coruja (01/12/2026)</option>
+                    <option value="abaese">ABAESE - Sergipe 10h / 19h (01/12/2026)</option>
+                    <option value="nacional">Loteria Nacional - 17h / 21h (01/12/2026)</option>
+                </select>
+            </div>
+
             <div class="input-header">
-                <label for="bilhetesInput">Bilhetes Base (5 ou 10 números):</label>
+                <label for="bilhetesInput">Prêmios Analisados (1º ao 5º):</label>
                 <div class="actions-top">
-                    <button type="button" id="btnCarregarRecentes" class="btn-secondary">Últimos (6120/6121)</button>
+                    <button type="button" id="btnCarregarRecentes" class="btn-secondary">Restaurar Base</button>
                     <button type="button" id="btnAleatorio" class="btn-secondary">Simular Aleatórios</button>
                 </div>
             </div>
             
-            <textarea id="bilhetesInput" rows="3" placeholder="Ex: 012204, 081140, 002659, 001341, 053775..."></textarea>
+            <textarea id="bilhetesInput" rows="3" placeholder="Insira os números separados por vírgula..."></textarea>
+            <p id="fonteInfo" class="fonte-tag"></p>
             
-            <button type="button" id="btnGerar" class="btn-primary">Gerar Palpite Automático</button>
+            <button type="button" id="btnGerar" class="btn-primary">Analisar e Gerar Palpite</button>
         </section>
 
         <section id="resultadoArea" class="card result-card hidden">
-            <h2>Palpites Gerados</h2>
+            <div class="result-header">
+                <h2 id="tituloResultado">Análise Concluída</h2>
+                <button type="button" id="btnCopiar" class="btn-copy">Copiar Palpite</button>
+            </div>
             
             <div class="palpites-grid">
                 <div class="palpite-box main-pick">
                     <span class="badge">Milhar Principal (XOR)</span>
                     <strong id="milharPrincipal">----</strong>
+                    <span id="bichoPrincipal" class="bicho-tag">Grupo --</span>
                 </div>
                 <div class="palpite-box secondary-pick">
                     <span class="badge">Variação Ponderada</span>
                     <strong id="milharSecundaria">----</strong>
+                    <span id="bichoSecundario" class="bicho-tag">Grupo --</span>
                 </div>
             </div>
 
@@ -53,13 +69,13 @@
             </div>
 
             <details class="debug-box">
-                <summary>Ver memória de cálculo (Binário & XOR)</summary>
+                <summary>Ver memória de cálculo (Binário 14-bits & XOR)</summary>
                 <pre id="memoriaCalculo"></pre>
             </details>
         </section>
 
         <footer>
-            <p><strong>Aviso:</strong> Ferramenta puramente recreativa para estudo de lógica de programação. Resultados de loteria são aleatórios e imprevisíveis.</p>
+            <p><strong>Aviso:</strong> Ferramenta recreativa baseada em operações lógicas de programação. Sorteios são eventos independentes e aleatórios.</p>
         </footer>
     </main>
 
