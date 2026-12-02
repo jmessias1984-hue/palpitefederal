@@ -3,31 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analisador Recreativo - Federal, RJ, ABAESE & Nacional</title>
+    <title>Analisador Recreativo Multi-Bancas</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <main class="container">
         <header>
             <h1>Analisador Recreativo Multi-Bancas</h1>
-            <p class="subtitle">Lógica Bitwise XOR & Soma Ponderada (Uso recreativo e educacional)</p>
+            <p class="subtitle">Cálculo Bitwise XOR & Ponderado por Banca e Próximo Horário</p>
         </header>
 
         <section class="card">
             <div class="control-group">
-                <label for="loteriaSelect">Escolha a Loteria / Banca:</label>
+                <label for="loteriaSelect">1. Selecione a Loteria / Banca:</label>
                 <select id="loteriaSelect" class="select-banca">
-                    <option value="federal">Loteria Federal (Concursos 6120 / 6121)</option>
-                    <option value="rj">Rio de Janeiro - PTN / Coruja (01/12/2026)</option>
-                    <option value="abaese">ABAESE - Sergipe 10h / 19h (01/12/2026)</option>
-                    <option value="nacional">Loteria Nacional - 17h / 21h (01/12/2026)</option>
+                    <option value="federal">Loteria Federal (Caixa)</option>
+                    <option value="rj">Rio de Janeiro (PT / PTV / PTN / Coruja)</option>
+                    <option value="abaese">ABAESE - Sergipe (Paratodos)</option>
+                    <option value="nacional">Loteria Nacional</option>
                 </select>
             </div>
 
+            <div class="schedule-banner">
+                <span class="schedule-label">Próximo Sorteio Estimado:</span>
+                <strong id="proximoHorario">--:--</strong>
+            </div>
+
             <div class="input-header">
-                <label for="bilhetesInput">Prêmios Analisados (1º ao 5º):</label>
+                <label for="bilhetesInput">2. Últimos Prêmios da Banca (1º ao 5º):</label>
                 <div class="actions-top">
-                    <button type="button" id="btnCarregarRecentes" class="btn-secondary">Restaurar Base</button>
+                    <button type="button" id="btnCarregarRecentes" class="btn-secondary">Recarregar Banca</button>
                     <button type="button" id="btnAleatorio" class="btn-secondary">Simular Aleatórios</button>
                 </div>
             </div>
@@ -35,12 +40,15 @@
             <textarea id="bilhetesInput" rows="3" placeholder="Insira os números separados por vírgula..."></textarea>
             <p id="fonteInfo" class="fonte-tag"></p>
             
-            <button type="button" id="btnGerar" class="btn-primary">Analisar e Gerar Palpite</button>
+            <button type="button" id="btnGerar" class="btn-primary">Recalcular Palpite da Banca</button>
         </section>
 
-        <section id="resultadoArea" class="card result-card hidden">
+        <section id="resultadoArea" class="card result-card">
             <div class="result-header">
-                <h2 id="tituloResultado">Análise Concluída</h2>
+                <div>
+                    <h2 id="tituloResultado">Palpite Gerado</h2>
+                    <span id="subtituloAlvo" class="alvo-tag">Alvo: Próximo Sorteio</span>
+                </div>
                 <button type="button" id="btnCopiar" class="btn-copy">Copiar Palpite</button>
             </div>
             
@@ -75,10 +83,10 @@
         </section>
 
         <footer>
-            <p><strong>Aviso:</strong> Ferramenta recreativa baseada em operações lógicas de programação. Sorteios são eventos independentes e aleatórios.</p>
+            <p><strong>Aviso:</strong> Ferramenta recreativa para estudo de lógica de programação. Resultados de loteria são eventos aleatórios e independentes.</p>
         </footer>
     </main>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
 </body>
 </html>
