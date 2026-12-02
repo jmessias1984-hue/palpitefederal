@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador Recreativo Federal - Lógica XOR</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Gerador Recreativo Federal</h1>
+            <p class="subtitle">Algoritmo determinístico baseado em operação Bitwise XOR (mod 10000)</p>
+        </header>
+
+        <section class="card">
+            <div class="input-header">
+                <label for="bilhetesInput">Bilhetes Base (5 ou 10 números):</label>
+                <div class="actions-top">
+                    <button type="button" id="btnCarregarRecentes" class="btn-secondary">Últimos (6120/6121)</button>
+                    <button type="button" id="btnAleatorio" class="btn-secondary">Simular Aleatórios</button>
+                </div>
+            </div>
+            
+            <textarea id="bilhetesInput" rows="3" placeholder="Ex: 012204, 081140, 002659, 001341, 053775..."></textarea>
+            
+            <button type="button" id="btnGerar" class="btn-primary">Gerar Palpite Automático</button>
+        </section>
+
+        <section id="resultadoArea" class="card result-card hidden">
+            <h2>Palpites Gerados</h2>
+            
+            <div class="palpites-grid">
+                <div class="palpite-box main-pick">
+                    <span class="badge">Milhar Principal (XOR)</span>
+                    <strong id="milharPrincipal">----</strong>
+                </div>
+                <div class="palpite-box secondary-pick">
+                    <span class="badge">Variação Ponderada</span>
+                    <strong id="milharSecundaria">----</strong>
+                </div>
+            </div>
+
+            <div class="extras-grid">
+                <div class="extra-item">
+                    <span>Centena:</span>
+                    <strong id="centenaResult">---</strong>
+                </div>
+                <div class="extra-item">
+                    <span>Dezena:</span>
+                    <strong id="dezenaResult">--</strong>
+                </div>
+            </div>
+
+            <details class="debug-box">
+                <summary>Ver memória de cálculo (Binário & XOR)</summary>
+                <pre id="memoriaCalculo"></pre>
+            </details>
+        </section>
+
+        <footer>
+            <p><strong>Aviso:</strong> Ferramenta puramente recreativa para estudo de lógica de programação. Resultados de loteria são aleatórios e imprevisíveis.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
